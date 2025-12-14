@@ -34,6 +34,13 @@ chambre_re = re.compile(
 	r'|Troisième\schambre\scivile'
 	r')', re.UNICODE
 )
-publication_re = None  # TODO
+publication_re =re.compile(
+    r'(?P<publication>'
+    r''
+    r')', 
+)
 formation_re = None  # TODO
-ecli_re = None  # TODO
+ecli_re = re.compile(r'<p>(?P<ecli>ECLI:.*?)</p>') #syntax ?P<ECLI> defines the name of the group
+#? : used to be non greedy 
+# also works r'<p>(?P<ECLI>ECLI:[A-Z:0-9]+)</p>'
+ 

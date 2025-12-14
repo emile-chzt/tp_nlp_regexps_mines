@@ -16,10 +16,11 @@ readme = "README.md"
 keywords = ["nlp"]
 
 classifiers = [
-    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: ",
 ]
 
 dependencies = [
+    "ipykernel (>=7.1.0,<8.0.0)"
 ]
 
 [project.optional-dependencies]
@@ -38,3 +39,8 @@ testpaths = ["tests"]
 venvPath = "."
 venv = ".venv/tp_regexps"
 
+[tool.poetry.dependencies]
+python = ">=3.10"
+
+[tool.poetry.scripts]
+parse_judilibre = "tp_regexps.scripts.parse_judilibre:main"
