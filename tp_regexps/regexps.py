@@ -5,7 +5,23 @@ decision_ref_re = re.compile(r'<a\s+href="/decision/(?P<id>[^\?]+)')
 #
 # Regexps pour le bloc titre
 #
-title_re = None  # TODO
+# header 1 ressemble à  <h1>11 décembre 2024<br>
+#                      Cour de cassation<br>
+#                                Pourvoi n°
+#                    23-15.672
+#        </h1>
+
+title_re = re.compile(
+    r"<h1>(?P<jour>\d{1,2})\s"
+    r"(?P<mois_litteral>[a-zé]*)\s"
+    r"(?P<annee>\d{4})"
+    r"(?P<dump>.*?)"  # tout ce qui est pas Pourvoi
+    r"Pourvoi\s+n°\s*"
+    r"(?P<nombre>\d{2}-\d{2}\.\d{3})"
+    r"\s*</h1>",
+    re.DOTALL,
+)
+
 
 #
 # Regexps pour le "header"
@@ -37,14 +53,17 @@ chambre_re = re.compile(
     r")",
     re.UNICODE,
 )
-publication_re = re.compile(
-    r"(?P<publication>" r"" r")",
-)
 formation_re = re.compile(
     r"(?P<formation>Formation [^\r\n]*)",
 )
+publication_re = re.compile(
+    r"(?P<publication>Publié au Bulletin)",
+)
+
 ecli_re = re.compile(
     r"<p>(?P<ecli>ECLI:.*?)</p>"
 )  # syntax ?P<ECLI> defines the name of the group
 # ? : used to be non greedy
 # also works r'<p>(?P<ECLI>ECLI:[A-Z:0-9]+)</p>'
+#
+#

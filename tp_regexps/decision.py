@@ -4,6 +4,8 @@ import datetime
 
 from . import regexps
 
+dict_map_month = {"decembre": 12}
+
 
 class Decision(object):
     """Décision de la Cour de Cassation."""
@@ -85,11 +87,9 @@ class Decision(object):
         return cls.from_dict(d)
 
     @staticmethod
-    def __get_ecli(data: str):
-        m = regexps.ecli_re.search(data)
-        if m:
-            return m.group("ecli")
-        return None
+    def __get_title(data: str):
+        m = regexps.title_re.search(data)
+        return m
 
     @staticmethod
     def __get_header(data: str):
@@ -106,11 +106,6 @@ class Decision(object):
         return None
 
     @staticmethod
-    def __get_publication(data: str):
-        # TODO
-        return None
-
-    @staticmethod
     def __get_formation(data: str):
         m = regexps.formation_re.search(data)
         if m:
@@ -118,8 +113,17 @@ class Decision(object):
         return None
 
     @staticmethod
-    def __get_title(data: str):
-        # TODO
+    def __get_publication(data: str):
+        m = regexps.publication_re.search(data)
+        if m:
+            return m.group("publication")
+        return None
+
+    @staticmethod
+    def __get_ecli(data: str):
+        m = regexps.ecli_re.search(data)
+        if m:
+            return m.group("ecli")
         return None
 
     @staticmethod
@@ -135,32 +139,38 @@ class Decision(object):
             raise NotImplementedError(f"month: {month}")
         return datetime.date(year, month, day).isoformat()
 
+    @staticmethod
+    def __map_litteral_month_to_int(month: str) -> int:
+        month = month.replace("é", "e").lower()
+        if month not in dict_map_month:
+            raise NotImplementedError(
+                f"The month {month} is not defined, please update dict or check parsing"
+            )
+        return dict_map_month[month]
+
     @classmethod
     def from_html(cls, id: str, html: str):
         d = cls(id=id)
         header = cls.__get_header(html)
         print(header)
         d.chamber = cls.__get_chambre(header)
-        d.ecli = cls.__get_ecli(header)
         assert d.chamber is not None
-        # TODO d.publication = cls.__get_publication(header) or None
         d.formation = cls.__get_formation(header)
-        # title = cls.__get_title(html)
-        # if title:
-        #    d.number = title.group("number")
-        #    day = int(title.group("day"))
-        #    assert day > 0 and day < 31, day
-        #    year = int(title.group("year"))
-        #    assert year > 1900 and year < 2300, year
-        #    month = title.group("month")
-        #    if re.match(r"d.cembre", month, re.I):
-        #        month = 12
-        #    else:
-        #        raise NotImplementedError(f"month: {month}")
-        #    d.decision_date = datetime.date(year, month, day).isoformat()
-        #    pass
-        # else:
-        #    print("NO TITLE")
+        d.publication = cls.__get_publication(header)
+        d.ecli = cls.__get_ecli(header)
+
+        title_groups = cls.__get_title(html)
+        if title_groups:
+            d.number = title_groups.group("nombre")
+            day = int(title_groups.group("jour"))
+            assert day > 0 and day < 31, day
+            year = int(title_groups.group("annee"))
+            assert year > 1900 and year < 2300, year
+            month = cls.__map_litteral_month_to_int(title_groups.group("mois_litteral"))
+            d.decision_date = datetime.date(year, month, day).isoformat()
+            pass
+        else:
+            print("NO TITLE")
         # TODO: "solution"
         # TODO: "content"
         # TODO: "texts"
