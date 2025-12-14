@@ -23,7 +23,10 @@ class TestRegexps(unittest.TestCase):
                 if os.path.exists(html_path):
                     with open(html_path, "r", encoding="utf-8") as f:
                         html_data = f.read()
-                    with open(json_path, "r", encoding="utf-8") as f:
+                    with open(
+                        json_path,
+                        "r",
+                    ) as f:
                         json_data = f.read()
                     reference_decision = Decision.from_json(json_data)
                     html_decision = Decision.from_html(id, html_data)
@@ -49,10 +52,12 @@ class TestRegexps(unittest.TestCase):
     #            self.assertEqual(reference_decision.publication, html_decision.publication, id)
 
     # TODO: uncomment
-    # def test_formation(self):
-    #    """Récupération de la formation"""
-    #    for id, reference_decision, html_decision in self.__iterate_on_decisions():
-    #        with self.subTest(id, id=id):
-    #            self.assertEqual(reference_decision.formation, html_decision.formation, id)
+    def test_formation(self):
+        """Récupération de la formation"""
+        for id, reference_decision, html_decision in self.__iterate_on_decisions():
+            with self.subTest(id, id=id):
+                self.assertEqual(
+                    reference_decision.formation, html_decision.formation, id
+                )
 
     # TODO: number, decision_date, ...

@@ -45,7 +45,7 @@ def main():
                 html_decision = Decision.from_html(id, html_data)
                 json_filename = Path(path) / f"{id}.json"
                 if not os.path.exists(json_filename) or args.force:
-                    with open(json_filename, "w") as f:
+                    with open(json_filename, "w", encoding="utf-8") as f:
                         f.write(html_decision.to_json())
                         print(f"wrote to {json_filename}")
     elif args.operation == "read_decision":

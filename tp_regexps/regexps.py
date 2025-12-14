@@ -12,7 +12,7 @@ title_re = None  # TODO
 #
 # Le bloc "header" est de la forme:
 #
-#<div class="decision-header">
+# <div class="decision-header">
 # <p class="h4-like">Troisième chambre civile
 #                          -
 #              Formation restreinte RNSM/NA
@@ -22,25 +22,29 @@ title_re = None  # TODO
 #          <p>ECLI:FR:CCASS:2024:C310675</p>
 #        </div>
 #
-header_re = re.compile(r'<div\s+class="decision-header">(?P<header>.*?)</div>', re.DOTALL)
+header_re = re.compile(
+    r'<div\s+class="decision-header">(?P<header>.*?)</div>', re.DOTALL
+)
 chambre_re = re.compile(
-	r'(?P<chambre>'
-	r'Chambre\scommerciale\sfinancière\set\séconomique'
-	r'|Chambre\scriminelle'
-	r'|Chambre\ssociale'
-	r'|Deuxième\schambre\scivile'
-	r'|Première\schambre\scivile'
-	r'|Première\sprésidence\s\(Ordonnance\)'
-	r'|Troisième\schambre\scivile'
-	r')', re.UNICODE
+    r"(?P<chambre>"
+    r"Chambre\scommerciale\sfinancière\set\séconomique"
+    r"|Chambre\scriminelle"
+    r"|Chambre\ssociale"
+    r"|Deuxième\schambre\scivile"
+    r"|Première\schambre\scivile"
+    r"|Première\sprésidence\s\(Ordonnance\)"
+    r"|Troisième\schambre\scivile"
+    r")",
+    re.UNICODE,
 )
-publication_re =re.compile(
-    r'(?P<publication>'
-    r''
-    r')', 
+publication_re = re.compile(
+    r"(?P<publication>" r"" r")",
 )
-formation_re = None  # TODO
-ecli_re = re.compile(r'<p>(?P<ecli>ECLI:.*?)</p>') #syntax ?P<ECLI> defines the name of the group
-#? : used to be non greedy 
+formation_re = re.compile(
+    r"(?P<formation>Formation [^\r\n]*)",
+)
+ecli_re = re.compile(
+    r"<p>(?P<ecli>ECLI:.*?)</p>"
+)  # syntax ?P<ECLI> defines the name of the group
+# ? : used to be non greedy
 # also works r'<p>(?P<ECLI>ECLI:[A-Z:0-9]+)</p>'
- 

@@ -112,7 +112,9 @@ class Decision(object):
 
     @staticmethod
     def __get_formation(data: str):
-        # TODO
+        m = regexps.formation_re.search(data)
+        if m:
+            return m.group("formation")
         return None
 
     @staticmethod
@@ -140,9 +142,9 @@ class Decision(object):
         print(header)
         d.chamber = cls.__get_chambre(header)
         d.ecli = cls.__get_ecli(header)
-        # assert d.chamber is not None
+        assert d.chamber is not None
         # TODO d.publication = cls.__get_publication(header) or None
-        # TODO d.formation = cls.__get_formation(header) or None
+        d.formation = cls.__get_formation(header)
         # title = cls.__get_title(html)
         # if title:
         #    d.number = title.group("number")
